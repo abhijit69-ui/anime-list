@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Dark navy base and foreground */
+  --color-dark-500: #0b1220;
+  --color-foreground: #eef2ff;
+  /* secondary surface */
+  --color-dark-300: #111a2e;
+  --color-foreground-s: #e5e7eb;
+
+  /* Brand / Accent (soft pink) */
+  --color-pink-300: #ff6bb5;
+  --color-dark-400: #0b1220;
+
+  /* other accent */
+  --color-muted: #0f172a; /* slate-900 */
+  --color-muted-foreground: #9aa4b2; /* slate-400ish */
+
+  --color-accent: #ff88c7; /* lighter pink */
+  --color-accent-foreground: #0b1220;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #fafafa;
+
+  --color-border: #1f2937; /* gray-800 */
+  --color-input: #1f2937;
+  --color-ring: #ff6bb5;
+
+  --color-card: #0d1526;
+  --color-card-foreground: #eef2ff;
+}
