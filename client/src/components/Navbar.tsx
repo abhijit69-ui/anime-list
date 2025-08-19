@@ -1,54 +1,74 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+import { BookOpen, Play, ChevronDown } from 'lucide-react';
+import Button from './UI/Button';
 
 const Navbar = () => {
-  const [showTooltip, setShowTooltip] = useState(false);
-
   return (
-    <nav className='flex justify-between items-center px-4 py-2 text-foreground'>
+    <nav className='flex justify-between items-center px-24 py-4 text-foreground'>
       <span className='font-bold text-xl'>AniKura</span>
 
-      <ul className='flex gap-6 relative'>
-        <Link to='/' className='hover:text-accent cursor-pointer'>
-          Home
-        </Link>
+      <ul className='flex gap-8 relative text-sm'>
+        <NavLink
+          to='/'
+          className={({ isActive }) =>
+            `cursor-pointer hover:text-accent ${isActive ? 'text-accent' : ''}`
+          }
+        >
+          <li>Home</li>
+        </NavLink>
 
         {/* Search with tooltip */}
-        <li
-          className='relative'
-          onMouseEnter={() => setShowTooltip(true)}
-          onMouseLeave={() => setShowTooltip(false)}
-        >
-          <span className='cursor-pointer hover:text-accent'>Search</span>
-
-          {showTooltip && (
-            <div className='absolute left-0 mt-2 w-40 bg-popover shadow-lg rounded-md p-2 z-50'>
-              <Link
-                to='/search/anime'
-                className='block px-3 py-1 hover:bg-accent rounded'
+        <li className='relative group/link'>
+          <span className='cursor-pointer hover:text-accent flex'>
+            Search
+            <ChevronDown className='w-5 mt-[0.6px] group-hover/link:rotate-180 duration-200' />
+          </span>
+          <div
+            className='absolute -left-1/2 top-full mt-2 w-40 rounded-lg bg-border
+          opacity-0 invisible scale-95
+          group-hover/link:opacity-100 group-hover/link:visible group-hover/link:scale-100 transition-all duration-200 origin-top
+          '
+          >
+            <div className='flex flex-col p-2'>
+              <NavLink
+                to='/'
+                className='flex items-center gap-2 px-3 py-2 rounded-md hover:bg-accent/10 hover:text-accent transition'
               >
-                Search Anime
-              </Link>
-              <Link
-                to='/search/manga'
-                className='block px-3 py-1 hover:bg-accent rounded'
+                <Play className='w-4 h-4' />
+                Anime
+              </NavLink>
+              <NavLink
+                to='/'
+                className='flex items-center gap-2 px-3 py-2 rounded-md hover:bg-accent/10 hover:text-accent transition'
               >
-                Search Manga
-              </Link>
+                <BookOpen className='w-4 h-4' />
+                Manga
+              </NavLink>
             </div>
-          )}
+          </div>
         </li>
 
-        <Link to='/forum' className='hover:text-accent cursor-pointer'>
-          Forum
-        </Link>
+        <NavLink
+          to='/forum'
+          className={({ isActive }) =>
+            `cursor-pointer hover:text-accent ${isActive ? 'text-accent' : ''}`
+          }
+        >
+          <li>Forum</li>
+        </NavLink>
       </ul>
 
       <div className='flex gap-2'>
-        <button className='border border-transparent hover:border-muted-foreground px-2 py-1 rounded'>
-          Log In
-        </button>
-        <button className='bg-accent px-2 py-1 rounded'>Sign Up</button>
+        <Button
+          label='Log In'
+          variant='secondary'
+          onClick={() => console.log('')}
+        />
+        <Button
+          label='Sign Up'
+          variant='primary'
+          onClick={() => console.log('')}
+        />
       </div>
     </nav>
   );
