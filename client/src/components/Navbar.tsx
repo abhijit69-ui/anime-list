@@ -18,22 +18,32 @@ import { motion, AnimatePresence } from 'framer-motion';
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const modalItems = [
+    { to: '/forum', icon: MessageCircle, label: 'Forum' },
+    { to: '/social', icon: Users, label: 'Social' },
+    { to: '/search', icon: Search, label: 'Search' },
+    { to: '/login', icon: UserPlus, label: 'Sign Up' },
+    { to: '/login', icon: LogIn, label: 'Log In' },
+  ];
+
   return (
     <header>
       <nav className='lg:flex justify-between items-center max-w-screen mx-auto px-6 lg:px-12 xl:px-24 py-4 text-foreground hidden'>
         <span className='font-bold text-xl'>AniKura</span>
 
         <ul className='flex gap-8 relative text-sm'>
-          <NavLink
-            to='/'
-            className={({ isActive }) =>
-              `cursor-pointer hover:text-accent ${
-                isActive ? 'text-accent' : ''
-              }`
-            }
-          >
-            <li>Home</li>
-          </NavLink>
+          <li>
+            <NavLink
+              to='/'
+              className={({ isActive }) =>
+                `cursor-pointer hover:text-accent ${
+                  isActive ? 'text-accent' : ''
+                }`
+              }
+            >
+              Home
+            </NavLink>
+          </li>
 
           {/* Search with tooltip */}
           <li className='relative group/link'>
@@ -66,16 +76,18 @@ const Navbar = () => {
             </div>
           </li>
 
-          <NavLink
-            to='/forum'
-            className={({ isActive }) =>
-              `cursor-pointer hover:text-accent ${
-                isActive ? 'text-accent' : ''
-              }`
-            }
-          >
-            <li>Forum</li>
-          </NavLink>
+          <li>
+            <NavLink
+              to='/forum'
+              className={({ isActive }) =>
+                `cursor-pointer hover:text-accent ${
+                  isActive ? 'text-accent' : ''
+                }`
+              }
+            >
+              Forum
+            </NavLink>
+          </li>
         </ul>
 
         <div className='flex gap-2'>
@@ -115,41 +127,16 @@ const Navbar = () => {
             className='fixed bottom-6 right-6 z-50 bg-border p-6 rounded-xl shadow-lg'
           >
             <div className='grid grid-cols-3 gap-6 text-shadow-muted-foreground'>
-              <NavLink
-                to='/forum'
-                className='flex flex-col items-center gap-2 hover:text-foreground'
-              >
-                <MessageCircle className='h-7 w-7' />
-                <span className='text-xs'>Forum</span>
-              </NavLink>
-              <NavLink
-                to='/forum'
-                className='flex flex-col items-center gap-2 hover:text-foreground'
-              >
-                <Users className='h-7 w-7' />
-                <span className='text-xs'>Social</span>
-              </NavLink>
-              <NavLink
-                to='/search'
-                className='flex flex-col items-center gap-2 hover:text-foreground'
-              >
-                <Search className='h-7 w-7' />
-                <span className='text-xs'>Search</span>
-              </NavLink>
-              <NavLink
-                to='/login'
-                className='flex flex-col items-center gap-2 hover:text-foreground'
-              >
-                <UserPlus className='h-7 w-7' />
-                <span className='text-xs'>Sign Up</span>
-              </NavLink>
-              <NavLink
-                to='/login'
-                className='flex flex-col items-center gap-2 hover:text-foreground'
-              >
-                <LogIn className='h-7 w-7' />
-                <span className='text-xs'>Log In</span>
-              </NavLink>
+              {modalItems.map(({ to, icon: Icon, label }) => (
+                <NavLink
+                  key={label}
+                  to={to}
+                  className='flex flex-col items-center gap-2 hover:text-foreground'
+                >
+                  <Icon className='h-7 w-7' />
+                  <span className='text-xs'>{label}</span>
+                </NavLink>
+              ))}
               {/* Close Button */}
               <button
                 onClick={() => setIsOpen(false)}
